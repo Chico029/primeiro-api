@@ -9,7 +9,7 @@
 
 <body>
     <h1>Catálogo de produtos</h1>
-    <p>Produtos carregados através de nossa API</p>
+    <p>Produtos carregados através de nossa API:</p>
 
     <table border="1">
         <thead>
@@ -30,7 +30,7 @@
                 const linha = tabela.insertRow();
                 linha.insertCell().textContent = produto.id;
                 linha.insertCell().textContent = produto.nome;
-                linha.insertCell().textContent = produto.preco;
+                linha.insertCell().textContent = 'R$' + produto.preco.toFixed(2).replaceAll(".", ",");
             });
         });
     </script>
