@@ -5,6 +5,11 @@
     <title>Consumindo API</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        #msg {
+            color: #ff0000;
+        }
+    </style>
 </head>
 
 <body>
@@ -22,8 +27,16 @@
         </tbody>
     </table>
 
+    <p id="msg"></p>
+
     <script>
-        fetch('api.php').then(resposta => resposta.json()).then(produtos => {
+        fetch('api.php').then(resposta => {
+            if (!resposta.ok) {
+                throw new Error("Erro ao consultar a API");
+            }
+
+            return resposta.json();
+        }).then(produtos => {
             const tabela = document.getElementById('produtos');
 
             produtos.forEach(produto => {
@@ -32,7 +45,9 @@
                 linha.insertCell().textContent = produto.nome;
                 linha.insertCell().textContent = 'R$' + produto.preco.toFixed(2).replaceAll(".", ",");
             });
-        });
+        }).catch(erro => 
+            document.getElementById('msg').textContent = "Não foi possível carregar os produtos."
+        );
     </script>
 </body>
 
