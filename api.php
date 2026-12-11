@@ -1,11 +1,21 @@
 <?php
 
+include_once 'conexao.php';
+
 header("content-Type: application/json; charset=utf8");
 
-$produtos = [
-    ['id' => 1, 'nome' => 'Mouse USB', 'preco' => 35.00],
-    ['id' => 2, 'nome' => 'Teclado', 'preco' => 75.60],
-    ['id' => 3, 'nome' => 'Monitor', 'preco' => 849.99]
-];
+try {
+    $sql = "SELECT * FROM produtos";
+    $consulta = $pdo->query($sql);
 
-echo json_encode($produtos);
+    $produtos = $consulta->fetchAll(PDO::FETCH_ASSOC);
+
+    echo json_encode($produtos);
+
+} catch (PDOException $e) {
+    http_response_code(500);
+
+    echo json_encode([
+        'erro' => "Erro ao consultar produtos."
+    ]);
+}
