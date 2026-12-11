@@ -23,6 +23,7 @@
             <th>Preço</th>
             <th>Categoria</th>
             <th>Quantidade</th>
+            <th>Total</th>
         </thead>
         <tbody id="produtos">
 
@@ -43,11 +44,13 @@
 
             produtos.forEach(produto => {
                 const linha = tabela.insertRow();
+
                 linha.insertCell().textContent = produto.idproduto;
                 linha.insertCell().textContent = produto.nome;
                 linha.insertCell().textContent = 'R$' + produto.preco.replaceAll(".", ",");
                 linha.insertCell().textContent = produto.categoria;
                 linha.insertCell().textContent = produto.quantidade; 
+                linha.insertCell().textContent = 'R$' + (produto.quantidade * produto.preco).toFixed(2).replaceAll(".", ","); 
             });
         }).catch(erro => 
             document.getElementById('msg').textContent = "Não foi possível carregar os produtos."
