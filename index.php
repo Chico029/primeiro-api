@@ -24,6 +24,7 @@
             <th>Categoria</th>
             <th>Quantidade</th>
             <th>Total</th>
+            <th>Ações</th>
         </thead>
         <tbody id="produtos">
 
@@ -51,6 +52,12 @@
                 linha.insertCell().textContent = produto.categoria;
                 linha.insertCell().textContent = produto.quantidade; 
                 linha.insertCell().textContent = 'R$' + (produto.quantidade * produto.preco).toFixed(2).replaceAll(".", ","); 
+                
+                const colunaBtn = linha.insertCell();
+
+                colunaBtn.innerHTML = `
+                 <a href="editar.php?id=${produto.idproduto}"> Editar </a>
+                `;
             });
         }).catch(erro => 
             document.getElementById('msg').textContent = "Não foi possível carregar os produtos."
