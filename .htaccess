@@ -6,3 +6,6 @@ RewriteBase /api/
 
 #faz a tradução do caminho
 RewriteRule ^produtos/?$ api.php [L]
+
+#pegar o id da url para filtrar no select
+RewriteRule ^produtos/([0-9]+)/?$ api.php?id=$1 [L]
