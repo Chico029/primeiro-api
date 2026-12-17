@@ -1,0 +1,8 @@
+#ativando o mecanismo de reescrever endereços
+RewriteEngine On
+
+#pasta base
+RewriteBase /api/
+
+#faz a tradução do caminho
+RewriteRule ^produtos/?$ api.php [L]
