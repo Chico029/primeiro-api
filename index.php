@@ -33,7 +33,7 @@
     <p id="msg"></p>
 
     <script>
-        fetch('api.php').then(resposta => {
+        fetch('produtos').then(resposta => {
             if (!resposta.ok) {
                 throw new Error("Erro ao consultar a API");
             }
