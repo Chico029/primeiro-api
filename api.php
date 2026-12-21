@@ -68,16 +68,58 @@ try {
             }
 
             $sql = "UPDATE produtos SET nome = :nome, preco = :preco, categoria = :categoria, quantidade = :quantidade WHERE idproduto = :id";
-            $consulta = $pdo->prepare($sql);
-            $consulta->bindValue(':id', $id);
-            $consulta->bindValue(':nome', $dados['nome']);
-            $consulta->bindValue(':preco', $dados['preco']);
-            $consulta->bindValue(':categoria', $dados['categoria']);
-            $consulta->bindValue(':quantidade', $dados['quantidade']);
-            $consulta->execute();
+            $update = $pdo->prepare($sql);
+            $update->bindValue(':id', $id);
+            $update->bindValue(':nome', $dados['nome']);
+            $update->bindValue(':preco', $dados['preco']);
+            $update->bindValue(':categoria', $dados['categoria']);
+            $update->bindValue(':quantidade', $dados['quantidade']);
+            $update->execute();
 
             echo json_encode([
                 'msg' => 'Produto atualizado com sucesso!'
+            ]);
+
+            break;
+
+        case 'POST':
+            // Recebe os dados enviados em json
+            $json = file_get_contents('php://input');
+            $dados = json_decode($json, true);
+
+            if (!is_array($dados) || !isset($dados['nome'], $dados['preco'], $dados['categoria'], $dados['quantidade'])) {
+                http_response_code(400);
+
+                echo json_encode([
+                    'erro' => 'Dados incompletos.'
+                ]);
+            
+                break;
+            }
+
+            if (trim($dados['nome']) == '' || trim($dados['categoria']) == '' || $dados['preco'] < 0 || $dados['quantidade'] < 0) {
+                http_response_code(400);
+
+                echo json_encode([
+                    'erro' => 'Preencha os dados corretamente.'
+                ]);
+            
+                break;
+            }
+
+            $sql = "INSERT INTO produtos (nome, preco, categoria, quantidade) VALUES
+            (:nome, :preco, :categoria, :quantidade)";
+            $insert = $pdo->prepare($sql);
+            $insert->bindValue(':nome', $dados['nome']);
+            $insert->bindValue(':preco', $dados['preco']);
+            $insert->bindValue(':categoria', $dados['categoria']);
+            $insert->bindValue(':quantidade', $dados['quantidade']);
+            $insert->execute();
+
+            http_response_code(201);
+
+            echo json_encode([
+                'mensagem' => 'Produto cadastrado com sucesso!'
             ]);
 
             break;
