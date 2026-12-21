@@ -59,9 +59,9 @@
 
             const dados = {
                 nome: document.getElementById('nome').value,
-                preco: document.getElementById('preco').value,
+                preco: Number(document.getElementById('preco').value),
                 categoria: document.getElementById('categoria').value,
-                quantidade: document.getElementById('quantidade').value
+                quantidade: Number(document.getElementById('quantidade').value)
             };
 
             fetch('produtos', {
