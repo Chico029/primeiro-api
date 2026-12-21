@@ -13,11 +13,10 @@
         <header class="cabecalho">
             <h1>Cadastrar Produto</h1>
             <p>Preencha as informações do produto.</p>
+            <p id="msg"></p>
         </header>
 
         <div class="form-card">
-
-            <p id="msg">Carregando produto...</p>
 
             <form id="form-cadastro">
 
