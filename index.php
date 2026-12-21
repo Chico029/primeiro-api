@@ -179,6 +179,8 @@
         <header class="cabecalho">
             <h1>Catálogo de produtos</h1>
             <p>Produtos carregados através de nossa API:</p>
+
+            <a href="cadastrar.php">Cadastrar Produto</a>
         </header>
 
         <div class="tabela-container">
