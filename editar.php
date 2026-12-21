@@ -280,15 +280,15 @@
 
             const dados = {
                 nome: document.getElementById('nome').value,
-                preco: document.getElementById('preco').value,
+                preco: Number(document.getElementById('preco').value),
                 categoria: document.getElementById('categoria').value,
-                quantidade: document.getElementById('quantidade').value
+                quantidade: Number(document.getElementById('quantidade').value)
             };
 
             msg.className = '';
             msg.textContent = 'Salvando alterações...';
 
-            fetch('api/' + encodeURIComponent(id), {
+            fetch('produtos/' + id, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json'
