@@ -42,6 +42,27 @@
             font-size: 15px;
         }
 
+        /* BOTÃO CADASTRAR */
+
+        .btn-cadastrar {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 9px 16px;
+            background: #06477f;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+            margin-top: 1%;
+        }
+
+        .btn-cadastrar:hover {
+            background: #ff700d;
+            transform: translateY(-2px);
+        }
+
         /* TABELA */
 
         .tabela-container {
@@ -136,6 +157,27 @@
             transform: translateY(-2px);
         }
 
+        /* BOTÃO EXCLUIR */
+
+        #btn-excluir {
+            display: inline-block;
+            padding: 8px 15px;
+            background: #dc3545;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        #btn-excluir:hover {
+            background: #b02a37;
+            transform: translateY(-2px);
+        }
+
         /* MENSAGEM */
 
         #msg {
@@ -180,7 +222,7 @@
             <h1>Catálogo de produtos</h1>
             <p>Produtos carregados através de nossa API:</p>
 
-            <a href="cadastrar.php">Cadastrar Produto</a>
+            <a href="cadastrar.php" class="btn-cadastrar">+ Cadastrar Produto</a>
         </header>
 
         <div class="tabela-container">
@@ -250,8 +292,8 @@
                         </a>
 
                         <button type="submit" id="btn-excluir">
-                            Excluir
-                        </button>    
+                            ✕ Excluir
+                        </button>
                     `;
 
                     const btnExcluir = colunaBtn.querySelector('#btn-excluir');
@@ -271,14 +313,14 @@
                             }
 
                             return resposta.json();
-                          
+
                         }).then(resultado => {
                             alert(resultado.mensagem);
 
                             window.location.reload();
                         }).catch(erro => {
                             alert(erro.message);
-                        })
+                        });
                     });
 
                 });
