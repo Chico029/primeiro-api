@@ -63,7 +63,7 @@ try {
                 echo json_encode([
                     'erro' => 'Dados inválidos.'
                 ]);
-            
+
                 break;
             }
 
@@ -93,7 +93,7 @@ try {
                 echo json_encode([
                     'erro' => 'Dados incompletos.'
                 ]);
-            
+
                 break;
             }
 
@@ -103,7 +103,7 @@ try {
                 echo json_encode([
                     'erro' => 'Preencha os dados corretamente.'
                 ]);
-            
+
                 break;
             }
 
@@ -121,6 +121,38 @@ try {
             echo json_encode([
                 'mensagem' => 'Produto cadastrado com sucesso!'
             ]);
+
+            break;
+
+        case 'DELETE':
+            $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+            if (!$id || $id <= 0) {
+                http_response_code(400);
+
+                echo json_encode([
+                    'erro' => 'Id inválido.'
+                ]);
+
+                break;
+            }
+
+            $sql = "DELETE FROM produtos WHERE idproduto = :id";
+            $delete = $pdo->prepare($sql);
+            $delete->bindValue(':id', $id);
+            $delete->execute();
+
+            if ($delete->rowCount() > 0) {
+                echo json_encode([
+                    'mensagem' => 'Produto excluído com sucesso!'
+                ]);
+            } else {
+                http_response_code(400);
+
+                json_encode([
+                    'erro' => 'Produto não encontrado.'
+                ]);
+            }
 
             break;
 
