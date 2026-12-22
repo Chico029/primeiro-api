@@ -248,7 +248,39 @@
                         <a class="btn-editar" href="editar.php?id=${produto.idproduto}">
                             ✎ Editar
                         </a>
+
+                        <button type="submit" id="btn-excluir">
+                            Excluir
+                        </button>    
                     `;
+
+                    const btnExcluir = colunaBtn.querySelector('#btn-excluir');
+
+                    btnExcluir.addEventListener('click', function() {
+                        const confirmar = confirm('Deseja realmente excluir o produto "' + produto.nome + '"? ');
+
+                        if (!confirmar) {
+                            return;
+                        }
+
+                        fetch('produtos/' + produto.idproduto, {
+                            method: 'DELETE'
+                        }).then(resposta => {
+                            if (!resposta.ok) {
+                                throw new Error('Erro ao excluir produto.');
+                            }
+
+                            return resposta.json();
+                          
+                        }).then(resultado => {
+                            alert(resultado.mensagem);
+
+                            window.location.reload();
+                        }).catch(erro => {
+                            alert(erro.message);
+                        })
+                    });
+
                 });
             })
             .catch(erro => {
